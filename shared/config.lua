@@ -10,6 +10,7 @@ Config.OpenClasses = { 13, 14, 15, 16, 21 }
 Config.Pick = {
     item = 'lockpick',
     distance = 2.5,          -- metres from the car
+    height = 0.82,           -- where the bar is on the screen (0: top, 1: bottom)
     pins = 3,
     zone = 0.18,             -- width of the light part (0 to 1)
     seconds = 1.5,           -- the marker goes from one end to the other in this time
@@ -22,6 +23,7 @@ Config.ClassPins = { [6] = 4, [7] = 5, [18] = 5 }
 
 -- The wires. A row of keys appears on the screen (the movement keys, W A S D): press them from left to right before the time is up.
 Config.Wires = {
+    height = 0.55,           -- where the keys are on the screen (0: top, 1: bottom); the car dashboard of rsg-hud starts at about 0.69
     steps = 6,               -- keys in a row
     seconds = 6,             -- time for the whole row
     alarm = 20,              -- percent chance that a mistake sets off the car alarm and the police are told

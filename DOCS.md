@@ -68,5 +68,8 @@ None. Nothing to import. Nothing is kept after a restart.
 Uses the shared webhook system of rsg-core, channel `hotwire`. Set `set rsg_webhook_hotwire "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `reported`, `stolen` (`Config.LogReported`, `Config.LogStolen`). Use `/webhooktest hotwire` to check it.
 
+## 1.0.1: clear of the dashboard
+The wires game is drawn above the car dashboard of rsg-hud. `height` in `Config.Wires` and `Config.Pick` moves the games up or down.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

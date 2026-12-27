@@ -1,7 +1,7 @@
 -- The two games: the pins of the lock and the wires under the wheel. Drawn by the game itself, so the picture and the key press belong
 -- to the same moment, and push-to-talk keeps working.
 local P, S = Config.Pick, Config.Wires
-local W, H, X, Y = 0.22, 0.022, 0.5, 0.82 -- the bar, as parts of the screen
+local W, H, X = 0.22, 0.022, 0.5 -- the bar, as parts of the screen
 local PICK = { 'veh@break_in@0h@p_m_one@', 'low_force_entry_ds' }
 local WIRES = { 'anim@amb@clubhouse@tutorial@bkr_tut_ig3@', 'machinic_loop_mechandplayer' }
 
@@ -49,6 +49,7 @@ end
 
 -- One pin: true (hit), false (miss) or nil (stopped, or no longer at the car).
 local function pin(n, of, veh)
+    local Y = P.height or 0.82
     local ped, once = PlayerPedId(), P.seconds * 1000 * P.faster ^ (n - 1)
     local from = math.random() * (0.85 - P.zone) + 0.1
     local start = GetGameTimer()
@@ -124,6 +125,7 @@ end
 
 -- One row of keys: true (connected), false (wrong or too late) or nil (stopped).
 local function row(veh)
+    local Y = S.height or 0.55
     local ways, letters, at = {}, {}, 1
     for i = 1, S.steps do ways[i] = math.random(#WAYS) letters[i] = label(WAYS[ways[i]]) end
     local start, total = GetGameTimer(), S.seconds * 1000
