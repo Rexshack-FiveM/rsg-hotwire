@@ -31,6 +31,9 @@ Logged: thefts the police were told about (`Config.LogReported`) and, off by def
 ## 1.0.1: clear of the dashboard
 The wires game is drawn above the car dashboard of rsg-hud. `height` in `Config.Wires` and `Config.Pick` moves the games up or down.
 
+## 1.0.2: cuffed players
+A cuffed or jailed player cannot pick a lock or connect the wires. The server checks this with rsg-police.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

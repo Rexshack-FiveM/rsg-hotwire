@@ -57,7 +57,7 @@ A resource that wants a player to use a car of the game's own traffic must call 
 None. Nothing to import. Nothing is kept after a restart.
 
 ## Security
-- Distance, routing bucket, job, being alive, the lockpick, an empty car and the seat at the wheel are checked on the server. Only street cars are accepted.
+- Distance, routing bucket, job, being alive, not being cuffed or jailed, the lockpick, an empty car and the seat at the wheel are checked on the server. Only street cars are accepted.
 - The games run on the client. The server refuses a result that comes faster than a person can play. A cheat could still win every time, or unlock a car it controls itself.
 
 ## Notes
@@ -70,6 +70,9 @@ Events: `reported`, `stolen` (`Config.LogReported`, `Config.LogStolen`). Use `/w
 
 ## 1.0.1: clear of the dashboard
 The wires game is drawn above the car dashboard of rsg-hud. `height` in `Config.Wires` and `Config.Pick` moves the games up or down.
+
+## 1.0.2: cuffed players
+A cuffed or jailed player cannot pick a lock or connect the wires. The server checks this with rsg-police.
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

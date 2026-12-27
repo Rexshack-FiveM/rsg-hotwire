@@ -18,6 +18,11 @@ local function jobOf(src)
     local j = core:GetJob(src)
     return j and j.name or ''
 end
+local function held(src)
+    if GetResourceState('rsg-police') ~= 'started' then return false end
+    local ok, yes = pcall(function() return exports['rsg-police']:IsCuffed(src) or exports['rsg-police']:IsJailed(src) end)
+    return ok and yes == true
+end
 local function ambient(ent)
     local kind = GetEntityPopulationType(ent) -- 2 to 5: made by the game itself; scripts make 7
     return kind >= 2 and kind <= 5
@@ -93,6 +98,7 @@ end
 Callback.register('pick', function(src, net)
     local veh = atLock(src, net)
     if not veh then return fail('err_car') end
+    if held(src) then return fail('err_generic') end
     if blocked[jobOf(src)] then return fail('err_job') end
     if inv:GetItemCount(src, Config.Pick.item) < 1 then return fail('err_lockpick') end
     tries[src] = { veh = veh, kind = 'pick', at = GetGameTimer() }
@@ -126,6 +132,7 @@ end
 Callback.register('wires', function(src, net)
     local veh = atWheel(src, net)
     if not veh then return fail('err_wheel') end
+    if held(src) then return fail('err_generic') end
     if blocked[jobOf(src)] then return fail('err_job') end
     tries[src] = { veh = veh, kind = 'wires', at = GetGameTimer() }
     return { ok = true }

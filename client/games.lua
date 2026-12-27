@@ -47,6 +47,7 @@ function Wire.marker(ms, once)
     return p > 1 and 2 - p or p
 end
 
+local STAND = { 24, 25, 140, 141, 142, 22, 23, 30, 31, 38, 73, 75 } -- moving, jumping, fighting, getting in
 -- One pin: true (hit), false (miss) or nil (stopped, or no longer at the car).
 local function pin(n, of, veh)
     local Y = P.height or 0.82
@@ -55,7 +56,7 @@ local function pin(n, of, veh)
     local start = GetGameTimer()
     while true do
         Wait(0)
-        for _, c in ipairs({ 24, 25, 140, 141, 142, 22, 23, 30, 31, 38, 73, 75 }) do DisableControlAction(0, c, true) end
+        for _, c in ipairs(STAND) do DisableControlAction(0, c, true) end
         if not DoesEntityExist(veh) or IsEntityDead(ped) or IsPedRagdoll(ped) or IsPauseMenuActive() or not Wire.parked(veh)
             or #(GetEntityCoords(ped) - GetEntityCoords(veh)) > P.distance + 3.0 then return end
         local at = Wire.marker(GetGameTimer() - start, once)

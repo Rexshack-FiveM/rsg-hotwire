@@ -2,6 +2,7 @@
 -- State bag rsg_hotwire on the car: nothing (locked), 'open' (lock picked, wires not connected), 'on' (free to use).
 Wire = { busy = false }
 local LOCKED, OPEN = 2, 1
+local DRIVE = { 71, 72, 86 } -- accelerate, brake, horn
 local openClass, asked = {}, {}
 for _, c in ipairs(Config.OpenClasses) do openClass[c] = true end
 
@@ -114,7 +115,7 @@ CreateThread(function()
             if state == 'open' then
                 wait = 0
                 if GetIsVehicleEngineRunning(veh) then SetVehicleEngineOn(veh, false, true, true) end
-                for _, c in ipairs({ 71, 72, 86 }) do DisableControlAction(0, c, true) end
+                for _, c in ipairs(DRIVE) do DisableControlAction(0, c, true) end
                 if not Wire.busy and not IsPauseMenuActive() and not IsEntityDead(ped) then
                     Wire.help('prompt_wires')
                     if IsControlJustPressed(0, 38) then CreateThread(function() Wire.connect(veh) end) end
